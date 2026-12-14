@@ -25,6 +25,9 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.agmhousing.com"),
+  verification: {
+  google: "9wdiVI4opQk7HbQmN50-P0bAlc7Fv7DXzLHCsvcwyoc",
+},
   title: {
     default: "AGM Housing | Premium Real Estate Developer in Bhubaneswar",
     template: "%s | AGM Housing",
