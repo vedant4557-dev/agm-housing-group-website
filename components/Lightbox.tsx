@@ -1,8 +1,9 @@
+
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { GalleryImage } from "@/data/gallery";
-import PlaceholderImage from "./PlaceholderImage";
+import Image from "next/image";
+import type { GalleryImage } from "@/data/gallery";
 
 export default function Lightbox({
   images,
@@ -17,7 +18,8 @@ export default function Lightbox({
   const touchStartX = useRef<number | null>(null);
 
   const next = () => setCurrent((c) => (c + 1) % images.length);
-  const prev = () => setCurrent((c) => (c - 1 + images.length) % images.length);
+  const prev = () =>
+    setCurrent((c) => (c - 1 + images.length) % images.length);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -25,9 +27,9 @@ export default function Lightbox({
       if (e.key === "ArrowRight") next();
       if (e.key === "ArrowLeft") prev();
     };
+
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [images.length]);
 
   const image = images[current];
@@ -35,38 +37,66 @@ export default function Lightbox({
   return (
     <div
       className="fixed inset-0 z-[60] bg-agm-charcoal/97 flex items-center justify-center px-6"
-      onTouchStart={(e) => (touchStartX.current = e.touches[0].clientX)}
+      onClick={onClose}
+      onTouchStart={(e) => {
+        touchStartX.current = e.touches[0].clientX;
+      }}
       onTouchEnd={(e) => {
         if (touchStartX.current === null) return;
+
         const delta = e.changedTouches[0].clientX - touchStartX.current;
+
         if (delta > 50) prev();
         if (delta < -50) next();
+
         touchStartX.current = null;
       }}
     >
       <button
         aria-label="Close gallery"
         onClick={onClose}
-        className="absolute top-6 right-6 text-white text-3xl leading-none"
+        className="absolute top-6 right-6 text-white text-3xl"
       >
         &times;
       </button>
+
       <button
         aria-label="Previous image"
-        onClick={prev}
+        onClick={(e) => {
+          e.stopPropagation();
+          prev();
+        }}
         className="absolute left-2 md:left-8 text-white text-3xl px-3"
       >
         ‹
       </button>
-      <div className="max-w-3xl w-full">
-        <PlaceholderImage alt={image.alt} className="aspect-[4/3] w-full" />
+
+      <div
+        className="max-w-5xl w-full"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="relative aspect-[4/3] w-full">
+          <Image
+            src={image.src}
+            alt={image.alt}
+            fill
+            sizes="90vw"
+            className="object-contain"
+            priority
+          />
+        </div>
+
         <p className="text-white/70 text-sm text-center mt-4 uppercase tracking-widest2">
           {image.category} — {current + 1} / {images.length}
         </p>
       </div>
+
       <button
         aria-label="Next image"
-        onClick={next}
+        onClick={(e) => {
+          e.stopPropagation();
+          next();
+        }}
         className="absolute right-2 md:right-8 text-white text-3xl px-3"
       >
         ›
