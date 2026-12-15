@@ -40,7 +40,7 @@ export default function LocationSection() {
 
       <div className="relative w-full aspect-[4/5] overflow-hidden">
         <Image
-          src="/images/brand/agm-bhubaneswar-city.webp"
+          src="/images/brand/agm-bhubaneswar-city.webp.jpeg"
           alt="AGM Housing — Building beyond today in Bhubaneswar"
           fill
           sizes="(max-width: 768px) 100vw, 50vw"
