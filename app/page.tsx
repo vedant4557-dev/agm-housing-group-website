@@ -9,6 +9,7 @@ import GallerySection from "@/components/GallerySection";
 import CTASection from "@/components/CTASection";
 import Reveal from "@/components/Reveal";
 import { site } from "@/data/site";
+import BlogSection from "@/components/BlogSection";
 
 export default function HomePage() {
   const jsonLd = {
@@ -57,11 +58,15 @@ export default function HomePage() {
       <Reveal>
         <GallerySection />
       </Reveal>
+      {/* 8. AGM Journal / Blog */}
+      <Reveal>
+         <BlogSection />
+      </Reveal>
 
-      {/* 8. Contact / book a site visit */}
+      {/* 9. Contact / book a site visit */}
       <CTASection />
 
-      {/* 9. Footer is rendered globally in app/layout.tsx */}
+      {/* 10. Footer is rendered globally in app/layout.tsx */}
     </>
   );
 }
