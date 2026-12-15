@@ -1,10 +1,11 @@
+
 import Hero from "@/components/Hero";
 import ShortIntro from "@/components/ShortIntro";
 import ProjectGrid from "@/components/ProjectGrid";
 import IntroSection from "@/components/IntroSection";
 import ApproachSection from "@/components/ApproachSection";
-import GallerySection from "@/components/GallerySection";
 import ConstructionSection from "@/components/ConstructionSection";
+import GallerySection from "@/components/GallerySection";
 import CTASection from "@/components/CTASection";
 import Reveal from "@/components/Reveal";
 import { site } from "@/data/site";
@@ -25,6 +26,7 @@ export default function HomePage() {
         // eslint-disable-next-line react/no-danger
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
+
       {/* 1. Hero */}
       <Hero />
 
@@ -46,15 +48,20 @@ export default function HomePage() {
         <ApproachSection />
       </Reveal>
 
-      {/* 6. Gallery / visual brand section */}
+      {/* 6. Construction & Quality */}
+      <Reveal>
+        <ConstructionSection />
+      </Reveal>
+
+      {/* 7. Gallery / visual brand section */}
       <Reveal>
         <GallerySection />
       </Reveal>
 
-      {/* 7. Contact / book a site visit */}
+      {/* 8. Contact / book a site visit */}
       <CTASection />
 
-      {/* 8. Footer is rendered globally in app/layout.tsx */}
+      {/* 9. Footer is rendered globally in app/layout.tsx */}
     </>
   );
 }
