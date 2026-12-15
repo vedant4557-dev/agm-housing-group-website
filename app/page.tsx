@@ -4,6 +4,7 @@ import ProjectGrid from "@/components/ProjectGrid";
 import IntroSection from "@/components/IntroSection";
 import ApproachSection from "@/components/ApproachSection";
 import GallerySection from "@/components/GallerySection";
+import ConstructionSection from "@/components/ConstructionSection";
 import CTASection from "@/components/CTASection";
 import Reveal from "@/components/Reveal";
 import { site } from "@/data/site";
