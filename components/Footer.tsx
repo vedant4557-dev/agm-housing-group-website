@@ -20,8 +20,10 @@ export default function Footer() {
           links={[
             { label: "About", href: "/about" },
             { label: "Our Approach", href: "/about#approach" },
+            { label: "Blog", href: "/blog" },
             { label: "Gallery", href: "/gallery" },
             { label: "Contact", href: "/contact" },
+            
           ]}
         />
 
