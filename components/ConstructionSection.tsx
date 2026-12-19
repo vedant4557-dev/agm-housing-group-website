@@ -54,7 +54,7 @@ export default function ConstructionSection() {
                 alt={photo.alt}
                 fill
                 sizes="(max-width: 768px) 50vw, 25vw"
-                className="object-cover transition-transform duration-500 hover:scale-105"
+                className="relative aspect-[10/11] overflow-hidden"
               />
             </div>
           ))}
