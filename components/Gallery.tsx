@@ -56,8 +56,12 @@ export default function Gallery({ images }: { images: GalleryImage[] }) {
                 alt={img.alt}
                 fill
                 sizes="(max-width: 768px) 50vw, 33vw"
-                className="object-cover transition-transform duration-500 hover:scale-105"
-              />
+                className={`transition-transform duration-500 hover:scale-105 ${
+                  img.fit === "contain"
+                    ? "object-contain p-2"
+                    : "object-cover object-center"
+                 }`}
+             />
             </div>
 
             <p className="text-xs uppercase tracking-widest mt-3 text-agm-ink/60">
