@@ -1,3 +1,4 @@
+
 import type { Metadata } from "next";
 import IntroSection from "@/components/IntroSection";
 import ApproachSection from "@/components/ApproachSection";
@@ -5,7 +6,6 @@ import ConstructionSection from "@/components/ConstructionSection";
 import FounderSection from "@/components/FounderSection";
 import PhilosophySection from "@/components/PhilosophySection";
 import LocationSection from "@/components/LocationSection";
-import TrustSection from "@/components/TrustSection";
 import ProjectGrid from "@/components/ProjectGrid";
 import PlaceholderImage from "@/components/PlaceholderImage";
 import SectionLabel from "@/components/SectionLabel";
@@ -59,10 +59,6 @@ export default function AboutPage() {
 
       <Reveal>
         <LocationSection />
-      </Reveal>
-
-      <Reveal>
-        <TrustSection />
       </Reveal>
 
       <Reveal>
