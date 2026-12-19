@@ -6,7 +6,7 @@ export default function Hero() {
     <section className="relative w-full h-[clamp(420px,42.25vw,850px)] overflow-hidden bg-[#f5f3ef]">
 
       <Image
-        src="/images/brand/agm-homepage-hero.webp.jpeg.png"
+        src="/images/brand/agm-homepage-hero.webp.jpeg"
         alt="AGM Housing — Building spaces, shaping lives"
         fill
         priority
