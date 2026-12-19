@@ -25,7 +25,7 @@ export default function IntroSection() {
       <div className="order-1 md:order-2">
         <PlaceholderImage
           alt="AGM Housing architectural detail"
-          className="aspect-[4/5] w-full"
+          className="aspect-[10/11] w-full"
         />
       </div>
     </section>
