@@ -47,7 +47,10 @@ export default function Gallery({ images }: { images: GalleryImage[] }) {
             onClick={() => setOpenIndex(i)}
             className="block w-full break-inside-avoid text-left"
           >
-            <div className="relative w-full aspect-[3/4] overflow-hidden bg-agm-off">
+            <div
+              className="relative w-full overflow-hidden bg-agm-off"
+              style={{ aspectRatio: img.aspectRatio }}
+            >
               <Image
                 src={img.src}
                 alt={img.alt}
